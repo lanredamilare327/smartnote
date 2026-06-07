@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Notes AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Section -->
+        <section id="auth-section" class="container">
+            <h1>Smart Notes</h1>
+            <div id="login-form">
+                <h2>Login</h2>
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button onclick="handleLogin()">Login</button>
+                <p>Don't have an account? <a href="#" onclick="toggleAuth()">Sign Up</a></p>
+            </div>
+            <div id="signup-form" class="hidden">
+                <h2>Create Account</h2>
+                <input type="text" id="signup-name" placeholder="Full Name" required>
+                <input type="email" id="signup-email" placeholder="Email" required>
+                <input type="password" id="signup-password" placeholder="Password" required>
+                <button onclick="handleSignup()">Register</button>
+                <p>Already have an account? <a href="#" onclick="toggleAuth()">Login</a></p>
+            </div>
+        </section>
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="container hidden">
+            <header>
+                <h1>My Notes</h1>
+                <div class="header-actions">
+                    <button class="btn-small" onclick="showProfile()">Profile</button>
+                    <button class="btn-secondary btn-small" onclick="handleLogout()">Logout</button>
+                </div>
+            </header>
+            <div class="note-input-card">
+                <input type="text" id="note-title" placeholder="Note Title">
+                <select class="note-input-card" id="upload_type" value="" required onchange="changeUI(this.value)" default="Choose Something Here">
+                    <option value="">Choose Something Here</option>
+                    <option value="text">text</option>
+                    <option value="document">document</option>
+                    <option value="audio">audio</option>
+                    <option value="link">link</option>
+                </select>
+                <div class="note_input_card" id="dynamic_input"></div>
+                <select class="note-input-card" id="studyMode" value="studyMode">
+                    <option class="note-input-card" value="exam">exam</option>
+                    <option class="note-input-card" value="exam">exam</option>
+                    <option class="note-input-card" value="exam">exam</option>
+                </select>
+                <button onclick="createNote()">Save Note</button>
+            </div>
+            <div id="notes-list" class="notes-grid">
+                <!-- Notes will be injected here -->
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile-section" class="container hidden">
+            <header>
+                <h1>User Profile</h1>
+                <button class="btn-small" onclick="hideProfile()">Back to Notes</button>
+            </header>
+            <div class="profile-card">
+                <div class="profile-info">
+                    <p><strong>User ID:</strong> <span id="profile-id"></span></p>
+                    <p><strong>Email:</strong> <span id="profile-email"></span></p>
+                </div>
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                <button class="btn-secondary" onclick="handleLogout()">Logout</button>
+            </div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
